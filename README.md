@@ -76,7 +76,7 @@ Put options on the same plugin entry that lists the package:
 | `bash_min_lines` | `min_lines` | Commands occupying fewer rows than this are left alone. `0` folds every finished command. |
 | `bash_output` | `false` | With `bash: true`, fold the command's output and the host's “Click to expand” hint, and tighten the padding, so a finished command is one row. Errors stay visible. |
 
-> **OpenCode 2.4.x:** the host now trims a long command's text to about two rows (ending it with `…`) before this plugin sees it, so a one-liner measures at most two rows however long it really is. The `bash*` options still load, but a long one-liner only folds when `bash_min_lines` is 2 or lower, and `bash_lines` above 1 changes nothing visually because the host already shows two rows. Multi-line commands (heredocs) still fold by their line count. For the original one-row look, use `"bash": true, "bash_lines": 1, "bash_min_lines": 0`.
+> **OpenCode 2.4 and later:** the host now trims a long command's text to about two rows (ending it with `…`) before this plugin sees it, so a one-liner measures at most two rows however long it really is. The `bash*` options still load, but a long one-liner only folds when `bash_min_lines` is 2 or lower, and `bash_lines` above 1 changes nothing visually because the host already shows two rows. Multi-line commands (heredocs) still fold by their line count. For the original one-row look, use `"bash": true, "bash_lines": 1, "bash_min_lines": 0`. This still applies on OpenCode 2.7.0.
 
 ## What stays untouched
 

@@ -409,9 +409,9 @@ function summarise(nodes) {
 
 // --- host style ----------------------------------------------------------
 //
-// Setter-only props in 0.5 became getters in OpenTUI 0.8. Capture what the host
-// actually set instead of assuming BlockTool's values, then put it back when a
-// block unfolds or the plugin is disabled.
+// Setter-only props in 0.5 became Yoga getters in OpenTUI 0.8. Capture what
+// the host actually set instead of assuming BlockTool's values, then put it
+// back when a block unfolds or the plugin is disabled.
 
 const NO_STYLE = Symbol("no-style");
 
@@ -435,31 +435,27 @@ function toStyleValue(value) {
   return value === null ? undefined : value;
 }
 
-function readStyle(node, getter, args, property) {
+function readStyle(node, getter, args) {
   try {
     if (typeof node?.[getter] === "function") {
       const raw = node[getter](...args);
       if (raw !== undefined) return toStyleValue(raw);
     }
   } catch {}
-  try {
-    const raw = node?.[property];
-    if (raw !== undefined) return toStyleValue(raw);
-  } catch {}
   return NO_STYLE;
 }
 
 function maxHeightOf(node, fallback) {
-  const value = readStyle(node, "getMaxHeight", [], "maxHeight");
+  const value = readStyle(node, "getMaxHeight", []);
   // "auto" and an unset Yoga value are both better represented by the caller's
   // restore point than by a value the setter cannot apply back.
   return value === NO_STYLE || value === undefined || value === "auto" ? fallback : value;
 }
 
 function chromeOf(node) {
-  const gap = readStyle(node, "getGap", [GUTTER_ROW], "gap");
-  const paddingTop = readStyle(node, "getPadding", [EDGE_TOP], "paddingTop");
-  const paddingBottom = readStyle(node, "getPadding", [EDGE_BOTTOM], "paddingBottom");
+  const gap = readStyle(node, "getGap", [GUTTER_ROW]);
+  const paddingTop = readStyle(node, "getPadding", [EDGE_TOP]);
+  const paddingBottom = readStyle(node, "getPadding", [EDGE_BOTTOM]);
   return {
     gap: gap === NO_STYLE ? 1 : gap === "auto" ? undefined : gap,
     paddingTop: paddingTop === NO_STYLE ? 1 : paddingTop === "auto" ? undefined : paddingTop,
